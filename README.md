@@ -31,6 +31,8 @@ Ağız ve diş sağlığınızı takip etmenizi sağlayan modern, tam kapsamlı 
 - **Çoklu Dil** — Türkçe ve İngilizce dil desteği (i18n)
 - **PWA** — Mobil cihazlara yüklenebilir uygulama
 
+> **Güvenlik Notu:** `appsettings.json` içindeki veritabanı şifresi, JWT secret key ve diğer yapılandırma değerleri yalnızca yerel geliştirme ortamı içindir. Bu proje Docker üzerinde lokal olarak çalışacak şekilde tasarlanmıştır; herhangi bir değer gerçek/production ortamına ait değildir. Production deployment söz konusu olduğunda tüm hassas değerlerin environment variable veya secret manager aracılığıyla yönetilmesi gerekir.
+
 ### Teknoloji Yığını
 
 | Katman | Teknoloji |
@@ -120,6 +122,8 @@ A modern, full-stack web application for tracking your oral and dental health.
 - **Dark / Light Mode** — System-wide theme switching
 - **Multi-language** — Turkish and English language support (i18n)
 - **PWA** — Installable on mobile devices
+
+> **Security Note:** The database password, JWT secret key and other configuration values in `appsettings.json` are intended for local development only. This project is designed to run locally via Docker; none of these values belong to a real production environment. In a production deployment, all sensitive values should be managed through environment variables or a secret manager.
 
 ### Tech Stack
 
