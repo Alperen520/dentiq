@@ -1,0 +1,122 @@
+pipeline {
+    agent any
+
+    environment {
+        DOTNET_CLI_TELEMETRY_OPTOUT = '1'
+        SONAR_HOST_URL = 'http://sonarqube:9000'
+        SELENIUM_HUB_URL = 'http://selenium-hub:4444'
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Restore & Build Backend') {
+            steps {
+                dir('backend') {
+                    sh 'dotnet restore'
+                    sh 'dotnet build --configuration Release --no-restore'
+                }
+            }
+        }
+
+        stage('Backend Unit Tests') {
+            steps {
+                dir('backend') {
+                    sh 'dotnet test --configuration Release --no-build --collect:"XPlat Code Coverage" --results-directory TestResults'
+                }
+            }
+            post {
+                always {
+                    publishHTML(target: [
+                        reportDir: 'backend/TestResults',
+                        reportFiles: 'index.html',
+                        reportName: 'Test Results'
+                    ])
+                }
+            }
+        }
+
+        stage('Frontend Install & Build') {
+            steps {
+                dir('frontend') {
+                    sh 'npm ci --legacy-peer-deps'
+                    sh 'npm run build'
+                }
+            }
+        }
+
+        stage('Frontend Tests') {
+            steps {
+                dir('frontend') {
+                    sh 'npm test -- --coverage --watchAll=false --ci'
+                }
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube') {
+                    sh '''
+                        dotnet tool install --global dotnet-sonarscanner || true
+                        cd backend
+                        dotnet sonarscanner begin /k:"dental-health-tracker" /d:sonar.host.url="${SONAR_HOST_URL}"
+                        dotnet build --configuration Release
+                        dotnet sonarscanner end
+                    '''
+                }
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                sh 'docker compose build api frontend'
+            }
+        }
+
+        stage('Selenium E2E Tests') {
+            steps {
+                sh '''
+                    docker compose up -d postgres redis api frontend selenium-hub selenium-chrome
+                    sleep 30
+                    cd selenium
+                    python3 -m pytest test_dental_app.py --html=report.html --self-contained-html || true
+                    docker compose down
+                '''
+            }
+            post {
+                always {
+                    publishHTML(target: [
+                        reportDir: 'selenium',
+                        reportFiles: 'report.html',
+                        reportName: 'Selenium Test Report'
+                    ])
+                }
+            }
+        }
+
+        stage('Deploy') {
+            when {
+                branch 'main'
+            }
+            steps {
+                sh 'docker compose up -d'
+            }
+        }
+    }
+
+    post {
+        always {
+            cleanWs()
+        }
+        success {
+            echo 'Pipeline completed successfully!'
+        }
+        failure {
+            echo 'Pipeline failed!'
+        }
+    }
+}

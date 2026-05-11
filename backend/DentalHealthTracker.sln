@@ -1,0 +1,46 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DentalHealthTracker.Core", "DentalHealthTracker.Core\DentalHealthTracker.Core.csproj", "{6909FBC2-14E4-4A88-8297-3C482F7FA5D3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DentalHealthTracker.DataAccess", "DentalHealthTracker.DataAccess\DentalHealthTracker.DataAccess.csproj", "{354127E9-2BD4-46B2-A1AE-0D7FD2A24B1F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DentalHealthTracker.Business", "DentalHealthTracker.Business\DentalHealthTracker.Business.csproj", "{152576EC-54D7-4448-8F78-8140619C937C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DentalHealthTracker.API", "DentalHealthTracker.API\DentalHealthTracker.API.csproj", "{AFBAAB59-C391-4BA0-9740-828E840175FE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DentalHealthTracker.Tests", "DentalHealthTracker.Tests\DentalHealthTracker.Tests.csproj", "{5BAB7DB9-69D9-4C49-B8EC-F10843C9C3D5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6909FBC2-14E4-4A88-8297-3C482F7FA5D3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6909FBC2-14E4-4A88-8297-3C482F7FA5D3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6909FBC2-14E4-4A88-8297-3C482F7FA5D3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6909FBC2-14E4-4A88-8297-3C482F7FA5D3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{354127E9-2BD4-46B2-A1AE-0D7FD2A24B1F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{354127E9-2BD4-46B2-A1AE-0D7FD2A24B1F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{354127E9-2BD4-46B2-A1AE-0D7FD2A24B1F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{354127E9-2BD4-46B2-A1AE-0D7FD2A24B1F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{152576EC-54D7-4448-8F78-8140619C937C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{152576EC-54D7-4448-8F78-8140619C937C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{152576EC-54D7-4448-8F78-8140619C937C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{152576EC-54D7-4448-8F78-8140619C937C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AFBAAB59-C391-4BA0-9740-828E840175FE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AFBAAB59-C391-4BA0-9740-828E840175FE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AFBAAB59-C391-4BA0-9740-828E840175FE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AFBAAB59-C391-4BA0-9740-828E840175FE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5BAB7DB9-69D9-4C49-B8EC-F10843C9C3D5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5BAB7DB9-69D9-4C49-B8EC-F10843C9C3D5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5BAB7DB9-69D9-4C49-B8EC-F10843C9C3D5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5BAB7DB9-69D9-4C49-B8EC-F10843C9C3D5}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

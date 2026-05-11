@@ -1,0 +1,109 @@
+:root {
+  --font-family: 'Plus Jakarta Sans', 'Inter var', system-ui, -apple-system, sans-serif;
+  --dental-primary-50: #effefb;
+  --dental-primary-100: #c7fff4;
+  --dental-primary-200: #90ffe9;
+  --dental-primary-300: #51f7d9;
+  --dental-primary-400: #1de4c3;
+  --dental-primary-500: #05c8aa;
+  --dental-primary-600: #00a18b;
+  --dental-primary-700: #058071;
+  --dental-primary-800: #0a655b;
+  --dental-primary-900: #0d534c;
+  --dental-accent-50: #fff5f2;
+  --dental-accent-100: #ffe8e1;
+  --dental-accent-200: #ffd5c8;
+  --dental-accent-300: #ffb8a2;
+  --dental-accent-400: #ff8f6b;
+  --dental-accent-500: #f87052;
+  --dental-neutral-50: #fafaf9;
+  --dental-neutral-100: #f5f5f3;
+  --dental-neutral-200: #e8e7e4;
+  --dental-neutral-300: #d5d3cf;
+  --dental-neutral-400: #a9a6a0;
+  --dental-neutral-500: #7c7872;
+  --dental-neutral-600: #5c5955;
+  --dental-neutral-700: #454340;
+  --dental-neutral-800: #2e2d2b;
+  --dental-neutral-900: #1a1918;
+  --dental-success: #22c55e;
+  --dental-warning: #f59e0b;
+  --dental-danger: #ef4444;
+  --surface-ground: #f7f9f8;
+  --surface-section: #ffffff;
+  --surface-card: #ffffff;
+  --surface-border: #e8ece9;
+  --surface-hover: #f0f5f3;
+  --primary-color: #05c8aa;
+  --primary-color-text: #ffffff;
+  --text-color: #2e2d2b;
+  --text-color-secondary: #7c7872;
+  --border-radius: 12px;
+  --focus-ring: 0 0 0 3px rgba(5, 200, 170, 0.2);
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.3);
+  --glass-blur: 20px;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.06), 0 4px 8px rgba(0, 0, 0, 0.04);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.08), 0 8px 16px rgba(0, 0, 0, 0.04);
+  --shadow-glow: 0 0 24px rgba(5, 200, 170, 0.15);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+  --duration-page: 500ms;
+  --nav-height: 64px;
+  --mobile-bottom-nav-height: 72px;
+  --content-max-width: 1200px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--surface-ground);
+  color: var(--text-color);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+::selection { background: var(--dental-primary-200); color: var(--dental-primary-900); }
+html { scroll-behavior: smooth; }
+
+/* === DARK MODE === */
+[data-theme="dark"] {
+  --surface-ground: #1a1a2e;
+  --surface-section: #16213e;
+  --surface-card: #1e2a45;
+  --surface-border: #2a3a5c;
+  --surface-hover: #243352;
+  --text-color: #e8e8ed;
+  --text-color-secondary: #8b8fa3;
+  --primary-color: #1de4c3;
+  --glass-bg: rgba(22, 33, 62, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --dental-neutral-50: #1e2a45;
+  --dental-neutral-100: #243352;
+  --dental-neutral-200: #2a3a5c;
+  --dental-neutral-300: #3d4f73;
+  --dental-neutral-400: #6b7a99;
+  --dental-neutral-500: #8b8fa3;
+  --dental-neutral-600: #a5a9bd;
+  --dental-neutral-700: #c5c8d8;
+  --dental-neutral-800: #e0e2ea;
+  --dental-neutral-900: #f0f1f5;
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.3);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 24px rgba(29, 228, 195, 0.2);
+  --focus-ring: 0 0 0 3px rgba(29, 228, 195, 0.25);
+  color-scheme: dark;
+}
+[data-theme="dark"] ::selection {
+  background: var(--dental-primary-700);
+  color: var(--dental-primary-100);
+}
